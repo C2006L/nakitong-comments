@@ -1,7 +1,13 @@
 [build.environment]
   NODE_VERSION = "24"
-  
+
 [functions]
   directory = "netlify/functions/"
   node_bundler = "esbuild"
   external_node_modules = ["@waline/vercel"]
+  included_files = [
+    "!**/node_modules/@mathjax/**",
+    "!**/node_modules/@mdit/plugin-mathjax/**",
+    "!**/node_modules/speech-rule-engine/**",
+    "!**/node_modules/**/*.map"
+  ]
